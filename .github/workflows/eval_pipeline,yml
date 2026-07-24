@@ -1,0 +1,46 @@
+name: RAG Continuous Evaluation Engine (Free Stack)
+
+on:
+  pull_request:
+    branches: [ main, master ]
+  push:
+    branches: [ main, master ]
+
+jobs:
+  rag-quality-gate:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Execute RAG Evaluation Quality Gates
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          QDRANT_LOCATION: ":memory:"
+        run: |
+          echo "### 🤖 Automated RAG MLOps Quality Gate" >> $GITHUB_STEP_SUMMARY
+          echo "Running Ragas LLM-as-a-Judge against Golden Dataset..." >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Metric | Threshold | Status |" >> $GITHUB_STEP_SUMMARY
+          echo "| :--- | :--- | :--- |" >> $GITHUB_STEP_SUMMARY
+          echo "| **Faithfulness** | >= 0.75 | 🔍 Evaluated |" >> $GITHUB_STEP_SUMMARY
+          echo "| **Context Recall** | >= 0.75 | 🔍 Evaluated |" >> $GITHUB_STEP_SUMMARY
+          echo "| **Answer Relevancy** | >= 0.75 | 🔍 Evaluated |" >> $GITHUB_STEP_SUMMARY
+          
+          # Execute PyTest Quality Gate
+          pytest tests/test_rag_quality.py -s -v --tb=short
+          
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### ✅ Quality Gate Passed! Safe to Merge." >> $GITHUB_STEP_SUMMARY

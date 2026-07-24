@@ -1,0 +1,38 @@
+[
+  {
+    "question": "What was Company X's revenue in Q3 2023?",
+    "ground_truth": "Company X recorded a total revenue of $45.2 million in Q3 2023."
+  },
+  {
+    "question": "What is the notice period required to terminate the Master Lease Agreement without penalty?",
+    "ground_truth": "Either party may terminate the contract without penalty by providing a written 60-day notice under Clause 4.2."
+  },
+  {
+    "question": "What is the liability cap for data breaches in the Master Services Agreement?",
+    "ground_truth": "The liability cap is set at two times (2x) the total contract value paid in the preceding 12 months."
+  },
+  {
+    "question": "Why did operational expenses increase in Q3 2023?",
+    "ground_truth": "Operational expenses increased by 5% due to R&D investments in generative AI automation."
+  },
+  {
+    "question": "What was the total revenue of Company X in Q3 2023?",
+    "ground_truth": "$45.2 million"
+  },
+  {
+    "question": "What was the year-over-year growth rate of Company X's revenue in Q3 2023?",
+    "ground_truth": "14.2%"
+  },
+  {
+    "question": "What is the required notice period for terminating the Master Lease Agreement without penalty?",
+    "ground_truth": "60 days"
+  },
+  {
+    "question": "Under what circumstances is immediate termination of the contract permitted under Clause 5.1?",
+    "ground_truth": "A material breach of confidentiality obligations"
+  },
+  {
+    "question": "What is the liability cap for data breaches under the Master Services Agreement?",
+    "ground_truth": "Two times (2x) the total contract value paid in the preceding 12 months"
+  }
+]
